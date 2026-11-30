@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'task_list_screen.dart';
+import 'inspiration_screen.dart';
 class WelcomeScreen extends StatelessWidget{
 
   const WelcomeScreen({super.key});
@@ -33,7 +34,11 @@ class WelcomeScreen extends StatelessWidget{
             ),
             SizedBox(height: 24,),
             ElevatedButton(
-              onPressed: (){}, 
+              onPressed: (){
+                Navigator.push(context, 
+                  MaterialPageRoute(builder: (context) => const InspirationScreen()),
+                );
+              }, 
               child: const Text('Inspiración diaria')
             )
           ],
