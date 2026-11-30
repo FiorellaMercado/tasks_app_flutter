@@ -24,6 +24,14 @@ class _TaskListScreenState extends State<TaskListScreen> {
           final task = _tasks[index];
           return ListTile(
             title: Text(task.title),
+            trailing: IconButton(
+              icon: const Icon(Icons.delete),
+              onPressed: (){
+                setState(() {
+                  _tasks.removeAt(index);
+                });
+              }
+            ),
           );
         },
       ),
