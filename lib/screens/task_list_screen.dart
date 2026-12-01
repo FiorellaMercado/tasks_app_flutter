@@ -13,6 +13,57 @@ class _TaskListScreenState extends State<TaskListScreen> {
     Task(title: 'Tomar agua'),
     Task(title: 'Estudiar')
   ];
+
+  final TextEditingController _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _showAddTaskDialog(){
+    showDialog(
+      context: context, 
+      builder: (context){
+        return AlertDialog(
+          title: const Text('Nueva tarea'),
+          content: TextField(
+            controller: _controller,
+            autofocus: true,
+            decoration: const InputDecoration(
+              hintText: 'Que tarea quieres lograr'
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: (){
+                _controller.clear();
+                Navigator.pop(context);
+              }, 
+              child: const Text('Cancelar')
+            ),
+            ElevatedButton(
+              onPressed: (){
+                final text = _controller.text.trim();
+                if(text.isNotEmpty){
+                  setState(
+                    () {
+                      _tasks.add(Task(title: text));
+                    }
+                  );
+                }
+                _controller.clear();
+                Navigator.pop(context);                
+              }, 
+              child: Text('Agregar')
+            ),
+          ],
+        );
+      }
+    );
+  }
+
   @override Widget build(BuildContext context){
     return Scaffold(
       appBar: AppBar(
@@ -36,11 +87,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: (){
-          setState(() {
-          _tasks.add(Task(title: 'Nueva tarea'));
-          });
-        },
+        onPressed: _showAddTaskDialog,
         child: const Icon(Icons.add), 
       ),
     );
