@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/task.dart';
+import 'task_detail_screen.dart';
 
 class TaskListScreen extends StatefulWidget {
   const TaskListScreen({super.key});
@@ -81,8 +82,16 @@ class _TaskListScreenState extends State<TaskListScreen> {
                 setState(() {
                   _tasks.removeAt(index);
                 });
-              }
+              },
             ),
+            onTap: (){
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context)=> TaskDetailScreen(task: task)
+                )
+              );
+            },
           );
         },
       ),
