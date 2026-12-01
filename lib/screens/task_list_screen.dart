@@ -35,6 +35,14 @@ class _TaskListScreenState extends State<TaskListScreen> {
           );
         },
       ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: (){
+          setState(() {
+          _tasks.add(Task(title: 'Nueva tarea'));
+          });
+        },
+        child: const Icon(Icons.add), 
+      ),
     );
   }
 }
