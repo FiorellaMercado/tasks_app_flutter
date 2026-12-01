@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/task.dart';
 import 'task_detail_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class TaskListScreen extends StatefulWidget {
   const TaskListScreen({super.key});
@@ -10,12 +11,34 @@ class TaskListScreen extends StatefulWidget {
 }
 
 class _TaskListScreenState extends State<TaskListScreen> {
-  final List<Task> _tasks = [
-    Task(title: 'Tomar agua'),
-    Task(title: 'Estudiar')
-  ];
+  final List<Task> _tasks = [];
 
   final TextEditingController _controller = TextEditingController();
+
+  static const String _storageKey = 'tasks';
+
+  Future<void> _saveTasks() async {
+    final prefs = await SharedPreferences.getInstance();
+    final titles = _tasks.map((task)=>task.title).toList();
+    debugPrint('Guardando: $titles');
+    await prefs.setStringList(_storageKey, titles);
+  }
+
+  @override 
+  void initState(){
+    super.initState();
+    _loadTasks();
+  }
+
+  Future<void> _loadTasks() async{
+    final prefs = await SharedPreferences.getInstance();
+    final titles = prefs.getStringList(_storageKey) ?? [];
+    debugPrint('Cargadas: $titles');
+    if (!mounted) return;
+    setState(() {
+      _tasks.addAll(titles.map((title)=> Task(title: title)));
+    });
+  }
 
   @override
   void dispose() {
@@ -53,6 +76,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
                       _tasks.add(Task(title: text));
                     }
                   );
+                  _saveTasks();
                 }
                 _controller.clear();
                 Navigator.pop(context);                
@@ -82,6 +106,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
                 setState(() {
                   _tasks.removeAt(index);
                 });
+                _saveTasks();
               },
             ),
             onTap: (){
