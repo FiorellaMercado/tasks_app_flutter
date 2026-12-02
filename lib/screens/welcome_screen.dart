@@ -11,7 +11,7 @@ class WelcomeScreen extends StatelessWidget{
       appBar: AppBar(
         title: Padding(
           padding: EdgeInsets.all(16),          
-          child: const Text('TasksApp',
+          child: const Text('GoTasks',
             style: TextStyle(
               color: Colors.white),
           )
