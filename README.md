@@ -1,17 +1,37 @@
-# tasks_app
+# GoTasks
 
-A new Flutter project.
+App móvil hecha con Flutter para organizar las tareas de tu día a día y no perder la motivación.
 
-## Getting Started
+## ¿Qué hace?
 
-This project is a starting point for a Flutter application.
+- **Pantalla de bienvenida:** tiene un mensaje de bienvenida y te lleva a las dos vistas principales.
+- **Lista de tareas:** agrega tareas con el botón **+**, las borra con la papelera y toca una para ver su detalle.
+- **Tareas guardadas:** se guardan en el celular, así que siguen ahí aunque cierres la app.
+- **Inspiración diaria:** muestra una frase motivadora aleatoria y puedes cambiarla con un botón.
 
-A few resources to get you started if this is your first Flutter project:
+## Cómo correrla
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Necesitas tener Flutter instalado. Después, en la carpeta del proyecto:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+    flutter pub get
+    flutter run
+
+
+## Cómo sacar el instalable de Android
+
+    flutter build apk --release
+
+El archivo queda en `build/app/outputs/flutter-apk/app-release.apk`. Cópialo al celular, ábrelo y listo.
+
+## En iOS
+
+El proyecto ya está configurado para iOS (con nombre e ícono), pero no se pudo.
+
+## Cómo sacar el instalable de iOS
+
+`flutter build ipa`
+
+## Hecho con
+
+- Flutter y Dart
+- `shared_preferences` para guardar las tareas en el dispositivo
