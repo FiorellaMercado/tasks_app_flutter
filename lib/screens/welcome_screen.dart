@@ -22,7 +22,10 @@ class WelcomeScreen extends StatelessWidget{
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('Bienvenido/a! Esas tareas se van a cumplir'),
+            Padding(
+              padding: EdgeInsets.all(24),
+              child: Text('Bienvenido/a! Crea tus tareas para hoy'),
+            ),
             SizedBox(height: 60,),
             ElevatedButton(
               onPressed: (){
