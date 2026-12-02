@@ -21,11 +21,11 @@ Necesitas tener Flutter instalado. Después, en la carpeta del proyecto:
 
     flutter build apk --release
 
-El archivo queda en `build/app/outputs/flutter-apk/app-release.apk`. Cópialo al celular, ábrelo y listo.
+El archivo queda en `build/app/outputs/flutter-apk/app-release.apk`. Cópialo al celular e dale a instalar.
 
 ## En iOS
 
-El proyecto ya está configurado para iOS (con nombre e ícono), pero no se pudo.
+El proyecto ya está configurado para iOS (con nombre e ícono), pero no se pudo probar porque para compilar en iOS hace falta una Mac con Xcode. 
 
 ## Cómo sacar el instalable de iOS
 
